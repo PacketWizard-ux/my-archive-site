@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <title>ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ================================
+           RESET & BASE
+        ================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #F5F5F5;
+            --border: 4px;
+            --border-thick: 6px;
+            --radius: 0px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.4;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ================================
+           TYPOGRAPHY
+        ================================ */
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ================================
+           HEADER
+        ================================ */
+        header {
+            padding: 24px 20px 32px;
+            border-bottom: var(--border-thick) solid var(--black);
+        }
+
+        .header-title {
+            font-size: clamp(48px, 15vw, 160px);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            margin-top: 12px;
+            opacity: 0.6;
+        }
+
+        /* ================================
+           FILTER BAR
+        ================================ */
+        .filter-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: var(--border) solid var(--black);
+            padding: 16px 20px;
+        }
+
+        .filter-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 14px 14px 48px;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            border: var(--border) solid var(--black);
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .search-input::placeholder {
+            color: var(--black);
+            opacity: 0.4;
+        }
+
+        .search-input:focus {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .search-input:focus + .search-icon {
+            opacity: 1;
+            filter: invert(1);
+        }
+
+        .search-input:focus::placeholder {
+            color: var(--white);
+            opacity: 0.4;
+        }
+
+        .category-select {
+            width: 100%;
+            padding: 14px;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            border: var(--border) solid var(--black);
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            transition: all var(--transition);
+        }
+
+        .category-select:focus {
+            background-color: var(--black);
+            color: var(--white);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        }
+
+        .results-info {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.5;
+            padding-top: 4px;
+        }
+
+        /* ================================
+           ARCHIVE LIST
+        ================================ */
+        .archive-list {
+            list-style: none;
+        }
+
+        /* ================================
+           ENTRY
+        ================================ */
+        .entry {
+            border-bottom: var(--border) solid var(--black);
+            transition: background var(--transition);
+        }
+
+        .entry:hover {
+            background: var(--gray);
+        }
+
+        .entry-header {
+            display: flex;
+            gap: 16px;
+            padding: 24px 20px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .entry-number {
+            font-size: clamp(24px, 5vw, 40px);
+            font-weight: 900;
+            opacity: 0.15;
+            min-width: 48px;
+            padding-top: 4px;
+            transition: opacity var(--transition);
+        }
+
+        .entry:hover .entry-number {
+            opacity: 0.3;
+        }
+
+        .entry-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .entry-name {
+            font-size: clamp(28px, 7vw, 56px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            word-break: break-word;
+            transition: letter-spacing var(--transition);
+        }
+
+        .entry:hover .entry-name {
+            letter-spacing: -0.02em;
+        }
+
+        .entry-category {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--black);
+        }
+
+        /* Expanded State */
+        .entry-body {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .entry.expanded .entry-body {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .entry-body-inner {
+            padding: 0 20px 28px;
+            padding-left: 84px;
+        }
+
+        .entry-description {
+            font-size: 18px;
+            line-height: 1.5;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .entry-note {
+            border-left: var(--border) solid var(--black);
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            background: var(--gray);
+        }
+
+        .entry-note-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+            margin-bottom: 6px;
+        }
+
+        .entry-note-text {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .entry-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+            color: var(--white);
+            background: var(--black);
+            border: var(--border) solid var(--black);
+            transition: all var(--transition);
+        }
+
+        .entry-link:hover {
+            color: var(--black);
+            background: var(--white);
+        }
+
+        .entry-link:active {
+            transform: scale(0.97);
+        }
+
+        .entry-link svg {
+            width: 18px;
+            height: 18px;
+            transition: transform var(--transition);
+        }
+
+        .entry-link:hover svg {
+            transform: translate(3px, -3px);
+        }
+
+        /* ================================
+           EMPTY STATE
+        ================================ */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.2;
+        }
+
+        .empty-title {
+            font-size: clamp(32px, 8vw, 56px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        .empty-sub {
+            font-size: 14px;
+            margin-top: 12px;
+            opacity: 0.5;
+        }
+
+        /* ================================
+           ADD BUTTON (FAB)
+        ================================ */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 24px;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--white);
+            background: var(--black);
+            border: var(--border) solid var(--black);
+            box-shadow: 6px 6px 0 0 rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 50;
+            transition: all var(--transition);
+        }
+
+        .fab:hover {
+            color: var(--black);
+            background: var(--white);
+            box-shadow: 8px 8px 0 0 rgba(0,0,0,1);
+        }
+
+        .fab:active {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 0 rgba(0,0,0,1);
+        }
+
+        .fab svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ================================
+           MODAL
+        ================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--white);
+            border: var(--border-thick) solid var(--black);
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.visible .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px 24px 0;
+        }
+
+        .modal-title {
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .modal-close {
+            padding: 10px;
+            background: none;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .modal-close svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .modal-form {
+            padding: 28px 24px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-family: inherit;
+            border: var(--border) solid var(--black);
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .form-textarea {
+            resize: none;
+            min-height: 100px;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+        }
+
+        .form-select:focus {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            color: var(--white);
+            background: var(--black);
+            border: var(--border) solid var(--black);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .form-submit:hover {
+            color: var(--black);
+            background: var(--white);
+        }
+
+        .form-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* ================================
+           FOOTER
+        ================================ */
+        footer {
+            padding: 48px 20px;
+            border-top: var(--border-thick) solid var(--black);
+            margin-top: 48px;
+        }
+
+        .footer-text {
+            font-size: clamp(36px, 10vw, 64px);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        .footer-sub {
+            font-size: 11px;
+            margin-top: 12px;
+            opacity: 0.4;
+        }
+
+        /* ================================
+           ANIMATIONS
+        ================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .entry {
+            animation: fadeUp 0.4s ease backwards;
+        }
+
+        .entry:nth-child(1) { animation-delay: 0.02s; }
+        .entry:nth-child(2) { animation-delay: 0.04s; }
+        .entry:nth-child(3) { animation-delay: 0.06s; }
+        .entry:nth-child(4) { animation-delay: 0.08s; }
+        .entry:nth-child(5) { animation-delay: 0.10s; }
+        .entry:nth-child(6) { animation-delay: 0.12s; }
+        .entry:nth-child(7) { animation-delay: 0.14s; }
+        .entry:nth-child(8) { animation-delay: 0.16s; }
+
+        /* ================================
+           MEDIA QUERIES — MOBILE SMALL
+        ================================ */
+        @media (max-width: 360px) {
+            header { padding: 20px 16px 24px; }
+            .filter-bar { padding: 14px 16px; }
+            .entry-header { padding: 20px 16px; gap: 12px; }
+            .entry-number { min-width: 36px; font-size: 20px; }
+            .entry-body-inner { padding-left: 64px; padding-right: 16px; }
+            .entry-link { padding: 14px 20px; font-size: 14px; }
+            .fab { bottom: 16px; right: 16px; padding: 14px 18px; }
+            .modal { border-width: var(--border); }
+            .modal-header, .modal-form { padding-left: 16px; padding-right: 16px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — MOBILE
+        ================================ */
+        @media (min-width: 361px) and (max-width: 480px) {
+            .entry-body-inner { padding-left: 76px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — TABLET
+        ================================ */
+        @media (min-width: 481px) and (max-width: 768px) {
+            header { padding: 32px 28px 40px; }
+            .filter-bar { padding: 20px 28px; }
+            .filter-grid { flex-direction: row; gap: 16px; }
+            .search-wrap { flex: 2; }
+            .category-select { flex: 1; }
+            .entry-header { padding: 28px; }
+            .entry-body-inner { padding-left: 88px; padding-right: 28px; }
+            footer { padding: 56px 28px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — TABLET LANDSCAPE
+        ================================ */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            header { padding: 40px 40px 48px; }
+            .filter-bar { padding: 24px 40px; }
+            .filter-grid { flex-direction: row; align-items: center; gap: 20px; }
+            .search-wrap { flex: 2; max-width: 500px; }
+            .category-select { flex: 1; max-width: 280px; }
+            .results-info { padding-top: 0; margin-left: auto; }
+            .entry-header { padding: 32px 40px; }
+            .entry-body-inner { padding-left: 108px; padding-right: 40px; }
+            .entry-description { font-size: 20px; }
+            footer { padding: 64px 40px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — DESKTOP
+        ================================ */
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            body { font-size: 17px; }
+            header { padding: 48px 56px 56px; }
+            .filter-bar { padding: 28px 56px; }
+            .filter-grid { flex-direction: row; align-items: center; gap: 24px; }
+            .search-wrap { flex: 2; max-width: 560px; }
+            .category-select { flex: 1; max-width: 300px; }
+            .results-info { padding-top: 0; margin-left: auto; }
+            .entry-header { padding: 36px 56px; }
+            .entry-body-inner { padding-left: 128px; padding-right: 56px; }
+            .entry-description { font-size: 22px; max-width: 700px; }
+            .entry-note-text { font-size: 18px; }
+            footer { padding: 72px 56px; }
+            .fab { bottom: 32px; right: 32px; padding: 20px 28px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — LARGE DESKTOP
+        ================================ */
+        @media (min-width: 1441px) {
+            body { font-size: 18px; }
+            header { padding: 56px 80px 64px; }
+            .filter-bar { padding: 32px 80px; }
+            .filter-grid { flex-direction: row; align-items: center; gap: 28px; }
+            .search-wrap { flex: 2; max-width: 640px; }
+            .search-input { padding: 18px 18px 18px 52px; font-size: 18px; }
+            .category-select { flex: 1; max-width: 340px; padding: 18px; font-size: 16px; }
+            .results-info { padding-top: 0; margin-left: auto; font-size: 12px; }
+            .entry-header { padding: 44px 80px; }
+            .entry-number { min-width: 72px; }
+            .entry-body-inner { padding-left: 160px; padding-right: 80px; }
+            .entry-description { font-size: 24px; max-width: 800px; }
+            .entry-note { padding: 16px 20px; }
+            .entry-note-text { font-size: 20px; }
+            .entry-link { padding: 20px 36px; font-size: 18px; }
+            footer { padding: 80px; }
+            .fab { bottom: 40px; right: 40px; padding: 22px 32px; font-size: 16px; }
+            .modal { max-width: 640px; }
+            .modal-header, .modal-form { padding-left: 32px; padding-right: 32px; }
+            .modal-form { padding-bottom: 32px; }
+        }
+
+        /* ================================
+           MEDIA QUERIES — ULTRA WIDE
+        ================================ */
+        @media (min-width: 1921px) {
+            body { font-size: 20px; }
+            header { max-width: 1800px; margin: 0 auto; border-left: var(--border-thick) solid var(--black); border-right: var(--border-thick) solid var(--black); }
+            .filter-bar { max-width: 1800px; margin: 0 auto; border-left: var(--border) solid var(--black); border-right: var(--border) solid var(--black); }
+            .archive-list { max-width: 1800px; margin: 0 auto; border-left: var(--border) solid var(--black); border-right: var(--border) solid var(--black); }
+            footer { max-width: 1800px; margin: 48px auto 0; border-left: var(--border-thick) solid var(--black); border-right: var(--border-thick) solid var(--black); }
+        }
+
+        /* ================================
+           PRINT STYLES
+        ================================ */
+        @media print {
+            .filter-bar, .fab, footer { display: none; }
+            .entry-body { max-height: none !important; opacity: 1 !important; }
+            .entry { break-inside: avoid; }
+        }
+
+        /* ================================
+           REDUCED MOTION
+        ================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ================================
+           DARK MODE (Optional)
+        ================================ */
+        @media (prefers-color-scheme: dark) {
+            /* Uncomment to enable dark mode
+            :root {
+                --black: #FFFFFF;
+                --white: #000000;
+                --gray: #111111;
+            }
+            */
+        }
+
+        /* ================================
+           SCROLLBAR
+        ================================ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--white);
+            border-left: 2px solid var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--black);
+        }
+
+        /* ================================
+           FOCUS VISIBLE
+        ================================ */
+        :focus-visible {
+            outline: 3px solid var(--black);
+            outline-offset: 2px;
+        }
+
+        .search-input:focus-visible,
+        .category-select:focus-visible,
+        .form-input:focus-visible,
+        .form-textarea:focus-visible,
+        .form-select:focus-visible {
+            outline: none;
+        }
+
+        /* ================================
+           SELECTION
+        ================================ */
+        ::selection {
+            background: var(--black);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1 class="header-title">ARCHIVE</h1>
+        <p class="header-sub mono">Useful things I don't want to forget.</p>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <div class="filter-grid">
+            <div class="search-wrap">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="SEARCH"
+                    autocomplete="off"
+                >
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+            </div>
+            <select id="categorySelect" class="category-select">
+                <option value="">ALL CATEGORIES</option>
+            </select>
+            <span id="resultsInfo" class="results-info mono">32 entries</span>
+        </div>
+    </div>
+
+    <!-- ARCHIVE LIST -->
+    <ul class="archive-list" id="archiveList"></ul>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">∅</div>
+        <h2 class="empty-title">NO RESULTS</h2>
+        <p class="empty-sub mono">Try different filters.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-text">CARPE DIEM.</p>
+        <p class="footer-sub mono">Archive • <span id="currentYear"></span></p>
+    </footer>
+
+    <!-- FAB (Add Button) -->
+    <button class="fab" id="fabAdd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>ADD</span>
+    </button>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">ADD</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form class="modal-form" id="addForm">
+                <div class="form-group">
+                    <label class="form-label" for="formName">Name *</label>
+                    <input type="text" id="formName" class="form-input" placeholder="Website name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="formUrl">URL *</label>
+                    <input type="url" id="formUrl" class="form-input mono" placeholder="https://" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="formCategory">Category</label>
+                    <select id="formCategory" class="form-select">
+                        <option value="Uncategorized">Uncategorized</option>
+                        <option value="UI Kits & Assets">UI Kits & Assets</option>
+                        <option value="Typography & Visual">Typography & Visual</option>
+                        <option value="Developer Tools">Developer Tools</option>
+                        <option value="AI / Agents / Demos">AI / Agents / Demos</option>
+                        <option value="Design Inspiration">Design Inspiration</option>
+                        <option value="Learning & Education">Learning & Education</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Experimental">Experimental</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="formDescription">Description *</label>
+                    <textarea id="formDescription" class="form-textarea" placeholder="What is this?" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="formNote">Why I saved this</label>
+                    <textarea id="formNote" class="form-textarea" placeholder="Personal note..." rows="2"></textarea>
+                </div>
+                <button type="submit" class="form-submit">SAVE TO ARCHIVE</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ================================
+        // DATA
+        // ================================
+        const INITIAL_DATA = [
+            { id: 1, name: "Monochrome Icons", url: "https://monochrome.samidy.com/", category: "UI Kits & Assets", description: "Curated set of monochrome icons focused on clarity and consistency.", note: "Useful baseline icon set for brutalist or minimal interfaces." },
+            { id: 2, name: "CFERR Editor", url: "https://virt.moe/cferr/editor/", category: "Experimental", description: "Experimental web-based editor with unique interaction patterns.", note: "Interesting UI paradigm for text manipulation." },
+            { id: 3, name: "Space Type Generator", url: "https://spacetypegenerator.com/", category: "Typography & Visual", description: "Interactive typography generator for spatial experiments.", note: "Great for kinetic type inspiration." },
+            { id: 4, name: "Framer University", url: "https://framer.university/", category: "Learning & Education", description: "Comprehensive learning resource for Framer design tool.", note: "Best structured curriculum for Framer." },
+            { id: 5, name: "React Bits", url: "https://reactbits.dev/", category: "Developer Tools", description: "Collection of React patterns and code snippets.", note: "Practical reference for React implementations." },
+            { id: 6, name: "Depository Design", url: "https://craftwork.design/product/depository-design", category: "UI Kits & Assets", description: "Premium design system and UI kit collection.", note: "Solid foundation for rapid prototyping." },
+            { id: 7, name: "Streamline Cyber Icons", url: "https://www.streamlinehq.com/icons/cyber-line", category: "UI Kits & Assets", description: "Cyber-themed line icon set with consistent style.", note: "Perfect for tech-forward interfaces." },
+            { id: 8, name: "Untitled UI Free Icons", url: "https://www.untitledui.com/free-icons", category: "UI Kits & Assets", description: "Free icon library with clean, modern aesthetic.", note: "High-quality freebies worth bookmarking." },
+            { id: 9, name: "PPSSPP Game Library", url: "https://www.ppsspp.org/getgames/", category: "Utilities", description: "Legal game downloads for PSP emulator.", note: "Homebrew and legal ROM repository." },
+            { id: 10, name: "Aura", url: "https://www.aura.build/", category: "Developer Tools", description: "Modern development and deployment platform.", note: "Interesting approach to full-stack tooling." },
+            { id: 11, name: "Kittl", url: "https://www.kittl.com/", category: "Design Inspiration", description: "AI-powered design platform for graphics and lettering.", note: "Surprisingly good type treatment generator." },
+            { id: 12, name: "Nano Banana Pro Prompt", url: "https://promptgather.io/prompts/nano-banana-pro", category: "AI / Agents / Demos", description: "Specialized prompt template for creative AI work.", note: "Well-structured prompt engineering example." },
+            { id: 13, name: "Agrozio", url: "https://agrozio.in/", category: "Design Inspiration", description: "Agricultural tech platform with clean interface.", note: "Reference for clean data-heavy layouts." },
+            { id: 14, name: "Versus", url: "https://versus.com/en", category: "Utilities", description: "Comprehensive comparison tool for products and specs.", note: "Go-to for technical comparisons." },
+            { id: 15, name: "Bloom DIY App", url: "https://bloom.diy/app/84bw2LSIK2xgYPqmCuoR3mDqjFSq", category: "Experimental", description: "Custom app builder with unique sharing model.", note: "Interesting take on no-code sharing." },
+            { id: 16, name: "Narrow", url: "https://onepagelove.com/narrow", category: "Design Inspiration", description: "Curated single-page website with narrow layout aesthetic.", note: "Perfect example of constrained design." },
+            { id: 17, name: "Gaddafi Rusli Portfolio", url: "https://gaddafirusli.my/", category: "Design Inspiration", description: "Personal portfolio with strong typographic presence.", note: "Bold type hierarchy done right." },
+            { id: 18, name: "Script Reader Pro Training", url: "https://www.scriptreaderpro.com/training/", category: "Learning & Education", description: "Professional screenplay analysis training program.", note: "Industry-standard script coverage methods." },
+            { id: 19, name: "Durable Site Builder", url: "https://durable.co/b/carpediem-studios-rfq4qc76/website/builder", category: "Developer Tools", description: "AI-powered website builder with rapid deployment.", note: "Example of AI-first builder UX." },
+            { id: 20, name: "Oppenheimer Script", url: "https://assets.scriptslug.com/live/pdf/scripts/oppenheimer-2023.pdf", category: "Learning & Education", description: "Final shooting script for Oppenheimer (2023).", note: "Master class in non-linear storytelling." },
+            { id: 21, name: "UPI Help Documentation", url: "https://www.upihelp.npci.org.in/thread/28df8a42-f098-11f0-b2a8-a2d46346521c", category: "Utilities", description: "Official UPI troubleshooting and help thread.", note: "Technical reference for payment integration." },
+            { id: 22, name: "Space Type — Stripes", url: "https://spacetypegenerator.com/stripes", category: "Typography & Visual", description: "Stripe-based typographic composition tool.", note: "Specific variant worth separate bookmark." },
+            { id: 23, name: "JSON Render", url: "https://json-render.dev/", category: "Developer Tools", description: "Visual JSON viewer and formatter.", note: "Cleaner than browser DevTools for JSON." },
+            { id: 24, name: "CodeCrafters Catalog", url: "https://app.codecrafters.io/catalog", category: "Learning & Education", description: "Build-your-own X learning platform catalog.", note: "Project-based learning done well." },
+            { id: 25, name: "Mobbin", url: "https://mobbin.com/", category: "Design Inspiration", description: "Mobile UI pattern library with real app screenshots.", note: "Essential for mobile design research." },
+            { id: 26, name: "Floor 796", url: "https://floor796.com/", category: "Experimental", description: "Ever-expanding animated sci-fi universe illustration.", note: "Absurdly detailed infinite canvas." },
+            { id: 27, name: "Chef by Convex", url: "https://chef.convex.dev/", category: "AI / Agents / Demos", description: "AI coding assistant with backend awareness.", note: "Interesting agent architecture example." },
+            { id: 28, name: "LM Arena", url: "https://lmarena.ai/", category: "AI / Agents / Demos", description: "Live language model comparison arena.", note: "Best way to compare model outputs live." },
+            { id: 29, name: "Pinokio", url: "https://pinokio.co/", category: "AI / Agents / Demos", description: "Local AI model browser and installer.", note: "Simplifies local AI experimentation." },
+            { id: 30, name: "Design Arena Agent Runner", url: "https://www.designarena.ai/agent-runner/", category: "AI / Agents / Demos", description: "Visual AI agent execution environment.", note: "Interesting visual agent debugging." },
+            { id: 31, name: "SAM 3D", url: "https://ai.meta.com/sam3d/", category: "AI / Agents / Demos", description: "Meta's Segment Anything Model for 3D objects.", note: "Impressive 3D segmentation capabilities." },
+            { id: 32, name: "Segment Anything Gallery", url: "https://aidemos.meta.com/segment-anything/gallery", category: "AI / Agents / Demos", description: "Interactive demo gallery for SAM model.", note: "Best interactive CV demo available." }
+        ];
+
+        // ================================
+        // STATE
+        // ================================
+        let data = JSON.parse(localStorage.getItem('archive')) || INITIAL_DATA;
+        let searchTerm = '';
+        let selectedCategory = '';
+        let expandedId = null;
+
+        // ================================
+        // DOM ELEMENTS
+        // ================================
+        const archiveList = document.getElementById('archiveList');
+        const searchInput = document.getElementById('searchInput');
+        const categorySelect = document.getElementById('categorySelect');
+        const resultsInfo = document.getElementById('resultsInfo');
+        const emptyState = document.getElementById('emptyState');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const fabAdd = document.getElementById('fabAdd');
+        const addForm = document.getElementById('addForm');
+
+        // ================================
+        // UTILITIES
+        // ================================
+        const saveData = () => localStorage.setItem('archive', JSON.stringify(data));
+
+        const getCategories = () => [...new Set(data.map(item => item.category))].sort();
+
+        const filterData = () => {
+            return data.filter(item => {
+                const matchesSearch = searchTerm === '' || 
+                    item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.note.toLowerCase().includes(searchTerm.toLowerCase());
+                const matchesCategory = selectedCategory === '' || item.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+        };
+
+        // ================================
+        // RENDER
+        // ================================
+        const renderCategories = () => {
+            const categories = getCategories();
+            categorySelect.innerHTML = '<option value="">ALL CATEGORIES</option>' +
+                categories.map(cat => `<option value="${cat}">${cat.toUpperCase()}</option>`).join('');
+        };
+
+        const renderList = () => {
+            const filtered = filterData();
+            
+            resultsInfo.textContent = `${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`;
+            emptyState.classList.toggle('visible', filtered.length === 0);
+            
+            archiveList.innerHTML = filtered.map((item, index) => `
+                <li class="entry ${expandedId === item.id ? 'expanded' : ''}" data-id="${item.id}">
+                    <div class="entry-header" onclick="toggleEntry(${item.id})">
+                        <span class="entry-number">${String(index + 1).padStart(2, '0')}</span>
+                        <div class="entry-content">
+                            <h2 class="entry-name">${item.name}</h2>
+                            <span class="entry-category">${item.category}</span>
+                        </div>
+                    </div>
+                    <div class="entry-body">
+                        <div class="entry-body-inner">
+                            <p class="entry-description">${item.description}</p>
+                            <div class="entry-note">
+                                <p class="entry-note-label">Why I saved this</p>
+                                <p class="entry-note-text">${item.note}</p>
+                            </div>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="entry-link" onclick="event.stopPropagation()">
+                                VISIT SITE
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            `).join('');
+        };
+
+        // ================================
+        // INTERACTIONS
+        // ================================
+        window.toggleEntry = (id) => {
+            expandedId = expandedId === id ? null : id;
+            renderList();
+        };
+
+        const openModal = () => {
+            modalOverlay.classList.add('visible');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('formName').focus();
+        };
+
+        const closeModal = () => {
+            modalOverlay.classList.remove('visible');
+            document.body.style.overflow = '';
+            addForm.reset();
+        };
+
+        const handleSubmit = (e) => {
+            e.preventDefault();
+            const newEntry = {
+                id: Date.now(),
+                name: document.getElementById('formName').value.trim(),
+                url: document.getElementById('formUrl').value.trim(),
+                category: document.getElementById('formCategory').value,
+                description: document.getElementById('formDescription').value.trim(),
+                note: document.getElementById('formNote').value.trim() || 'Recently added.'
+            };
+            data = [...data, newEntry];
+            saveData();
+            renderCategories();
+            renderList();
+            closeModal();
+        };
+
+        // ================================
+        // EVENT LISTENERS
+        // ================================
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            expandedId = null;
+            renderList();
+        });
+
+        categorySelect.addEventListener('change', (e) => {
+            selectedCategory = e.target.value;
+            expandedId = null;
+            renderList();
+        });
+
+        fabAdd.addEventListener('click', openModal);
+        modalClose.addEventListener('click', closeModal);
+        addForm.addEventListener('submit', handleSubmit);
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modalOverlay.classList.contains('visible')) {
+                    closeModal();
+                } else if (expandedId !== null) {
+                    expandedId = null;
+                    renderList();
+                }
+            }
+        });
+
+        // ================================
+        // INIT
+        // ================================
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        renderCategories();
+        renderList();
+    </script>
+</body>
+</html>
